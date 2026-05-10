@@ -66,7 +66,9 @@ public class SendToBackAction extends AbstractSelectedAction {
 
     public static void sendToBack(DrawingView view, Collection<Figure> figures) {
         Drawing drawing = view.getDrawing();
-        for (Figure figure : figures) { // XXX Shouldn't the figures be sorted here back to front?
+        List<Figure> sorted = drawing.sort(figures);
+        Collections.reverse(sorted);
+        for (Figure figure : sorted) {
             drawing.sendToBack(figure);
         }
     }
